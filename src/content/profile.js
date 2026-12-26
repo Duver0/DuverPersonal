@@ -12,7 +12,7 @@ export const HERO_PROFILE = {
   summary:
     'Construyo productos digitales que combinan desarrollo web, ciberseguridad y automatización. Me enfoco en crear software seguro, eficiente y fácil de mantener, utilizando tecnologías modernas y herramientas de inteligencia artificial para optimizar procesos y desarrollar soluciones listas para crecer.',
   intro:
-    'Desde 2019 construyo software: empecé revisando código y atendiendo soporte de segundo nivel; hoy trabajo de la interfaz a la base de datos y automatizo lo que se repite.',
+    'Trabajo en tecnología desde 2019, empezando en seguridad y soporte, y desarrollo software desde 2022: hoy voy de la interfaz a la base de datos y automatizo lo que se repite.',
   location: 'Medellín, CO',
   availability: 'Disponible para freelance',
   photo: profilePhoto,
@@ -54,15 +54,15 @@ export const EXPERIENCE = [
     company: 'Sofka Technologies',
     period: 'Feb 2026 — Actualidad',
     description:
-      'Ejecución de proyectos full cycle con estándares altos de calidad, prácticas ágiles y KPIs de desarrollo. Código limpio y mantenible en equipos multidisciplinarios.',
-    stack: ['Full Cycle', 'AI Native', 'Agile'],
+      'Desarrollo con NestJS, Next.js y Java en distintas cuentas, hoy en una fintech del sector financiero. Automatización de pruebas con Serenity BDD y Screenplay.',
+    stack: ['NestJS', 'Next.js', 'Java', 'Serenity BDD'],
   },
   {
     role: 'Programador Full Stack',
-    company: 'Tecnología Jurídica',
+    company: '621 Corporación',
     period: 'Jul 2024 — Feb 2026',
     description:
-      'Aplicaciones web con React + Redux y APIs RESTful en Laravel/PHP sobre MySQL. Optimización de queries, Webpack y flujo Git en equipo.',
+      'Aplicaciones web con React + Redux y APIs RESTful en Laravel/PHP sobre MySQL. Módulos entregados en plazos de 4 semanas y una negociación detenida un mes, resuelta en una reunión presencial que propuse.',
     stack: ['React', 'Redux', 'Laravel', 'MySQL'],
   },
   {

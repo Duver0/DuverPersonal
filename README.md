@@ -47,6 +47,7 @@ src/
   styles/          CSS por tema; tokens.css = colores y tamaños
   data/            projects.json (generado, no editar)
   assets/          Imágenes
+cv/                Fuente editable de la hoja de vida
 public/            CV, favicon y fuentes
 scripts/           Sincronización de proyectos desde GitHub
 ```
@@ -56,4 +57,4 @@ scripts/           Sincronización de proyectos desde GitHub
 | Experiencia, resumen, contacto | `src/content/profile.js` |
 | Colores o tamaños | `src/styles/tokens.css` |
 | El menú | `src/content/secciones.js` |
-| El CV | `public/DuverBetancurCV.pdf` |
+| El CV | `cv/cv.html`, y exportarlo a `public/DuverBetancurCV.pdf` |
