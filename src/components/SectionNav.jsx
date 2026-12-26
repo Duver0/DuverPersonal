@@ -185,8 +185,30 @@ const SectionNav = () => {
  * @param {object} props
  * @param {string} [props.className]
  */
-export const Menu = ({ className = '' }) => (
-  <details className={cx('group relative', className)}>
+export const Menu = ({ className = '' }) => {
+  const ref = useRef(null);
+  const cerrar = () => ref.current?.removeAttribute('open');
+
+  /* Se cierra al elegir, con Escape o al tocar fuera. */
+  useEffect(() => {
+    const alPulsar = (e) => {
+      if (!ref.current?.contains(e.target)) cerrar();
+    };
+    const alTeclear = (e) => {
+      if (e.key !== 'Escape' || !ref.current?.open) return;
+      cerrar();
+      ref.current.querySelector('summary')?.focus();
+    };
+    document.addEventListener('pointerdown', alPulsar);
+    document.addEventListener('keydown', alTeclear);
+    return () => {
+      document.removeEventListener('pointerdown', alPulsar);
+      document.removeEventListener('keydown', alTeclear);
+    };
+  }, []);
+
+  return (
+  <details ref={ref} className={cx('group relative', className)}>
     <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 text-[length:var(--t-nano)] text-ink [&::-webkit-details-marker]:hidden">
       Menú
       <Icon
@@ -200,6 +222,7 @@ export const Menu = ({ className = '' }) => (
         <li key={seccion.id}>
           <a
             href={`#${seccion.id}`}
+            onClick={cerrar}
             className="u-link flex min-h-[44px] items-center px-3 text-[length:var(--t-nano)] text-ink"
           >
             {seccion.label}
@@ -208,6 +231,35 @@ export const Menu = ({ className = '' }) => (
       ))}
     </ul>
   </details>
-);
+  );
+};
+
+/** Barra compacta: el índice sigue a mano al salir de la portada (<1280 px). */
+export const BarraCompacta = () => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const portada = document.getElementById('inicio');
+    if (!portada || typeof IntersectionObserver === 'undefined') return undefined;
+    const observador = new IntersectionObserver(([e]) => setVisible(!e.isIntersecting));
+    observador.observe(portada);
+    return () => observador.disconnect();
+  }, []);
+
+  return (
+    <div
+      data-tone="ground"
+      className={cx(
+        'fixed inset-x-0 top-0 z-40 flex h-[52px] items-center justify-between bg-ground px-[var(--pad-x)] text-ink transition-[opacity,visibility] duration-[var(--dur-hover)] xl:hidden',
+        visible ? 'visible opacity-100' : 'invisible opacity-0',
+      )}
+    >
+      <a href="#inicio" className="flex min-h-[44px] items-center text-[length:var(--t-nano)]">
+        Duver Betancur
+      </a>
+      <Menu />
+    </div>
+  );
+};
 
 export default SectionNav;

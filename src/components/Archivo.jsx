@@ -132,6 +132,12 @@ const Fila = ({ proyecto, enPliego }) => {
   const demo = typeof proyecto.link === 'string' && proyecto.link.trim() ? proyecto.link : null;
   const repo = typeof proyecto.repo === 'string' && proyecto.repo.trim() ? proyecto.repo : null;
 
+  /* Sin marcas de Markdown ni el título repetido al principio. */
+  let descripcion = (proyecto.description || '').replace(/[*_`#]/g, '').trim();
+  if (descripcion.toLowerCase().startsWith(proyecto.title.toLowerCase())) {
+    descripcion = descripcion.slice(proyecto.title.length).replace(/^[\s—–:.-]+/, '');
+  }
+
   return (
     <li
       data-en-pliego={enPliego ? 'true' : undefined}
@@ -147,6 +153,7 @@ const Fila = ({ proyecto, enPliego }) => {
 
       <div className="flex min-w-0 flex-col gap-1">
         <Lead className="tracking-[-0.01em]">{proyecto.title}</Lead>
+        {descripcion ? <Body className="line-clamp-2 text-muted">{descripcion}</Body> : null}
         {stack ? <Nano className="text-muted">{stack}</Nano> : null}
         {meta ? <Nano className="text-muted">{meta}</Nano> : null}
       </div>

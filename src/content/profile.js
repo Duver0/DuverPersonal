@@ -1,4 +1,4 @@
-import profilePhoto from '../assets/img/ProfilePhoto.png';
+import profilePhoto from '../assets/img/ProfilePhoto.webp';
 import projectsData from '../data/projects.json';
 
 export const EXPERIENCE_START_YEAR = 2019;
@@ -26,7 +26,7 @@ export const HERO_PROFILE = {
 export const CTA_LINKS = [
   {
     label: 'Agenda una llamada',
-    href: 'mailto:duverbetancurbedoya@outlook.com',
+    href: 'mailto:duverbetancurbedoya@outlook.com?subject=Agendemos%20una%20llamada',
     primary: true,
     icon: 'fa-phone',
   },
@@ -110,7 +110,9 @@ export const EXPERIENCE = [
   },
 ];
 
-export const PROJECTS = projectsData;
+/* Los repos de prueba (Test-0, Test-01…) no son portafolio. El JSON es generado,
+   así que se filtran aquí. */
+export const PROJECTS = projectsData.filter((p) => !/^test[\s-]*\d*$/i.test(p.title));
 
 const YEARS = Math.max(1, Math.floor((Date.now() - Date.UTC(EXPERIENCE_START_YEAR, 4, 1)) / 31557600000));
 const CASAS = new Set(EXPERIENCE.map((p) => p.company)).size;

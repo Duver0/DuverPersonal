@@ -32,7 +32,7 @@ import { Icon, Reveal, Section, Shell, TONES } from './ui/index.js';
  */
 
 const EMAIL = CTA_LINKS[0].href; // mailto:…
-const CORREO = EMAIL.replace(/^mailto:/, '');
+const CORREO = EMAIL.replace(/^mailto:|\?.*$/g, '');
 const CV = CTA_LINKS[2].href;
 const GITHUB = 'https://github.com/Duver0';
 
@@ -70,7 +70,7 @@ const Contacto = () => (
               fila no se lee como «tarjeta» y el filete de color sigue a sangre.
             */}
             <div data-tone={fila.tone} className={TONES[fila.tone]}>
-              <Shell className="flex min-h-[150px] items-end pb-8">
+              <Shell className="flex min-h-[88px] items-end pb-5 md:min-h-[110px] md:pb-6">
                 {fila.href ? (
                   <a
                     href={fila.href}
@@ -104,7 +104,7 @@ const Contacto = () => (
         <li>
           <div data-tone="accent" className={TONES.accent}>
             <a href={EMAIL} className="block">
-              <Shell className="flex min-h-[150px] items-end pb-8">
+              <Shell className="flex min-h-[88px] items-end pb-5 md:min-h-[110px] md:pb-6">
                 <span className="flex items-center gap-6">
                   <span className="t-head block max-w-none leading-[1]">Escríbeme</span>
                   <span

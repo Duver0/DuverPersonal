@@ -26,7 +26,11 @@ const MINIMO = 3;
 
 /** El archivo se lee de lo más reciente a lo más antiguo, como lo lee hoy el sitio. */
 export const ordenarPorFecha = (proyectos) =>
-  [...proyectos].sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
+  [...proyectos].sort(
+    (a, b) =>
+      Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+      new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0),
+  );
 
 const contarPorLenguaje = (proyectos) => {
   const cuenta = new Map();

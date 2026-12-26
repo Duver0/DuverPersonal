@@ -25,7 +25,7 @@ import { Body, Display, Nano, Reveal, Section, Shell } from './ui/index.js';
  * anclado a la composición —a la misma altura que la lámina— en vez de flotar
  * sobre una columna vacía.
  *
- * El retrato es la única foto propia (`src/assets/img/ProfilePhoto.png`) y mide
+ * El retrato es la única foto propia (`src/assets/img/ProfilePhoto.webp`) y mide
  * 313×313 px, medido. Va como INSERTO 1:1 de ≤156 px CSS por debajo de 1024 y de
  * ≤313 px en la lámina de escritorio: nunca se amplía. El `srcset` 320/640 de
  * §8.9 no se puede honrar (640 > 313 sería ampliar), de modo que se sirve el

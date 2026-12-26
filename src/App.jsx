@@ -1,4 +1,5 @@
-import SectionNav from './components/SectionNav.jsx';
+import { useEffect } from 'react';
+import SectionNav, { BarraCompacta } from './components/SectionNav.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 import Inicio from './components/Inicio.jsx';
 import Prologo from './components/Prologo.jsx';
@@ -37,10 +38,17 @@ if (typeof document !== 'undefined') document.documentElement.classList.add('js'
 const App = () => {
   const { isDark, toggleTheme } = useTheme();
 
+  /* Los enlaces con ancla (/#archivo) llegan antes de que React pinte. */
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   return (
     <div className="relative">
       <div className="field-grain" aria-hidden="true" />
       <SectionNav />
+      <BarraCompacta />
       <main className="relative z-10">
         <Inicio />
         <Prologo />

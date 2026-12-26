@@ -114,7 +114,7 @@
   --shell-max: clamp(1240px, 80vw, 1600px); /* a 1440 sigue en 1240; a 1920, 1536 */
   --shell-gap: 24px;
   --pad-x: 20px; /* móvil */
-  --space-section: clamp(8rem, 6rem + 6.67vw, 12rem); /* 128 → 192 px */
+  --space-section: clamp(4.5rem, 3rem + 5vw, 7.5rem); /* 72 → 120 px */
   --space-block: clamp(1.75rem, 1.1rem + 2.67vw, 3.5rem); /* 28 → 56 px */
 
   /* §10 Movimiento — todo lo que se mueve lee estos tokens */
@@ -163,7 +163,7 @@
 */
 @media (min-width: 1600px) {
   :root {
-    --space-section: clamp(9rem, 8.4vw, 10rem); /* 144 → 160 px */
+    --space-section: clamp(7.5rem, 6.5vw, 8rem); /* 120 → 128 px */
   }
 }
 
@@ -175,6 +175,19 @@
 
 html {
   background-color: var(--ground);
+}
+
+/* Anclas: desplazamiento suave y sin quedar bajo la barra compacta. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 1279px) {
+  html {
+    scroll-padding-top: 52px;
+  }
 }
 
 body {

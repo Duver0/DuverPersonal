@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { CTA_LINKS, HERO_PROFILE } from '../content/profile.js';
+import { CTA_LINKS, CV_PDF, HERO_PROFILE } from '../content/profile.js';
 import { INICIO_FOTOS, LEYENDA_INICIO } from '../content/archivo.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { Menu } from './SectionNav.jsx';
@@ -83,10 +83,10 @@ const Inicio = () => {
         </Reveal>
       </header>
 
-      <div className="relative mx-auto w-full max-w-[1920px] flex-1 lg:grid lg:grid-cols-12 lg:gap-0 lg:pl-[var(--pad-x)]">
+      <div className="relative mx-auto flex w-full max-w-[1920px] flex-1 flex-col lg:grid lg:grid-cols-12 lg:gap-0 lg:pl-[var(--pad-x)]">
         <Reveal
           step={2}
-          className="marco absolute left-1/2 top-[38px] aspect-[2/3] w-[min(78vw,340px)] -translate-x-1/2 md:h-[calc(100%-38px)] md:max-h-[69vw] md:w-auto lg:static lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:aspect-auto lg:top-auto lg:left-auto lg:h-[calc(100svh-52px)] lg:max-h-none lg:w-full lg:translate-x-0"
+          className="marco relative order-2 mx-[var(--pad-x)] mt-3 min-h-[240px] flex-1 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:m-0 lg:h-[calc(100svh-52px)] lg:w-full lg:flex-none"
         >
           <div ref={marcoRef} className="absolute inset-0">
             {fotos.map((foto, i) => (
@@ -118,7 +118,7 @@ const Inicio = () => {
 
         <Reveal
           step={0}
-          className="absolute inset-x-0 top-[14px] z-10 text-center lg:static lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-start lg:text-left"
+          className="order-1 pt-2 text-center lg:order-none lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-start lg:text-left"
         >
           <Monument id="inicio-nombre" className="monumento-asienta monumento-portada">
             {HERO_PROFILE.name.split(' ').map((parte) => (
@@ -131,15 +131,19 @@ const Inicio = () => {
 
         <Reveal
           step={1}
-          className="absolute inset-x-[var(--pad-x)] bottom-8 z-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pr-[68px] lg:right-[41.6667%] lg:pr-0"
+          className="order-3 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 px-[var(--pad-x)] pb-6 pt-5 lg:absolute lg:bottom-8 lg:left-[var(--pad-x)] lg:right-[41.6667%] lg:z-10 lg:order-none lg:p-0"
         >
           <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
             <Body className="max-w-[26ch]">{HERO_PROFILE.headline}</Body>
             <Action href={accion.href} variant="solid" icon="arrowUpRight">
               {accion.label}
             </Action>
+            <div className="flex gap-x-6">
+              <Action href="#archivo" className="!min-h-[44px]">Ver proyectos</Action>
+              <Action href={CV_PDF} className="!min-h-[44px]">Descargar CV</Action>
+            </div>
           </div>
-          <Nano className="max-w-[36ch] text-muted">
+          <Nano className="max-w-[36ch] pr-[60px] text-muted lg:pr-0">
             Archivo · {LEYENDA_INICIO.place} · {LEYENDA_INICIO.authors} ·{' '}
             <a href={LEYENDA_INICIO.href} target="_blank" rel="noreferrer" className="u-link">
               {LEYENDA_INICIO.via}

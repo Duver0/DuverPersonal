@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-const DEFAULT_OPTIONS = { threshold: 0.2 };
+/* Por píxel, no por proporción: un bloque alto (el pliego en móvil) no puede
+   esperar a tener el 20 % visible, o se queda en blanco al hacer scroll. */
+const DEFAULT_OPTIONS = { threshold: 0, rootMargin: '0px 0px -40px 0px' };
 
 export const useReveal = (options = DEFAULT_OPTIONS) => {
   const ref = useRef(null);
