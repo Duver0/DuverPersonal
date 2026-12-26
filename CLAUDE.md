@@ -40,7 +40,7 @@ Daily cron (`.github/workflows/sync-projects.yml`, 06:00 UTC) runs the sync and 
 `vite.config.js` sets `base` from `VITE_BASE_PATH` env var (default `./`) when `mode !== 'development'`. GitHub Pages needs `/DuverPersonal/` so assets resolve under the subpath — that is what `bun run deploy` and `.github/workflows/deploy.yml` set. Local dev always uses `/`.
 
 Two deploy mechanisms coexist:
-1. `deploy.yml` workflow (push to `main`) → builds and uses `actions/deploy-pages` artifact. Settings → Pages → Source must be **GitHub Actions**.
+1. `deploy.yml` workflow (push to `main`, and after each run of the daily project sync) → builds and uses `actions/deploy-pages` artifact. Settings → Pages → Source must be **GitHub Actions**.
 2. `bun run deploy` → pushes `dist/` to `gh-pages` branch via `gh-pages` package. Requires Source = **Deploy from a branch**.
 
 Switching between them requires toggling the Pages source in repo settings.

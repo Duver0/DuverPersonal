@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  # El commit de la sincronización diaria no dispara `push`; se publica al terminar.
+  workflow_run:
+    workflows: ["Sync GitHub Projects"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +24,7 @@ env:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
