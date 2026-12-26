@@ -98,7 +98,15 @@ export const EXPERIENCE = [
   },
 ];
 
-export const PROJECTS = projectsData.filter((p) => !/^test[\s-]*\d*$/i.test(p.title));
+/* Para repos sin descripción en GitHub. Si el repo tiene una, esa gana. */
+const DESCRIPCIONES = {
+  'Remote Mouse':
+    'Usa el celular como mouse y teclado de un PC con Windows, desde el navegador y por la misma red Wi-Fi. Se vincula escaneando un QR.',
+};
+
+export const PROJECTS = projectsData
+  .filter((p) => !/^test[\s-]*\d*$/i.test(p.title))
+  .map((p) => ({ ...p, description: p.description || DESCRIPCIONES[p.title] || '' }));
 
 const YEARS = Math.max(1, Math.floor((Date.now() - Date.UTC(EXPERIENCE_START_YEAR, 4, 1)) / 31557600000));
 const CASAS = new Set(EXPERIENCE.map((p) => p.company)).size;
