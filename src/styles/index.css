@@ -1,0 +1,12 @@
+/* Punto de entrada de estilos. El orden importa. */
+@import './fuentes.css';
+@import './tailwind.css';
+@import './tokens.css';
+@import './base.css';
+@import './grano.css';
+@import './accesibilidad.css';
+@import './scrollbar.css';
+@import './tipografia.css';
+@import './componentes.css';
+@import './portada.css';
+@import './archivo.css';

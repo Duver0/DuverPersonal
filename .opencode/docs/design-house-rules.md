@@ -13,12 +13,12 @@ Documento **vinculante** para todo agente de diseño del repositorio (humanos in
 Hechos verificados del repositorio (no supuestos):
 
 - **Stack:** React 18 + Vite 5, JavaScript/JSX plano (sin TypeScript). Single-page, sin router ni state library.
-- **Estilos:** TailwindCSS 3.4. La página se compone en `src/App.jsx` con **8 secciones dentro de `<main>`** — `Inicio`, `Prologo`, `Cifras`, `Disciplinas`, `Trayectoria`, `Archivo`, `SobreMi` y `Contacto` — más `PlacaFinal` (`<footer>`, noveno bloque, sin ancla del índice), `SectionNav` y `ThemeToggle`.
+- **Estilos:** TailwindCSS 3.4. La página se compone en `src/App.jsx` con **8 secciones dentro de `<main>`** — `Inicio`, `Prologo`, `Cifras`, `Disciplinas`, `Trayectoria`, `Archivo`, `SobreMi` y `Contacto` — más `PlacaFinal` (`<footer>`, noveno bloque, sin ancla del índice), `IndiceLateral`, `BarraCompacta` y `ThemeToggle`.
 - **Capa de primitivas:** `src/components/ui/**` (`Shell`, `Section`, `Surface`, `Type` → `Monument`/`Display`/`Lead`/`Body`/`Nano`, `Action`, `Icon`, `Reveal`, `tones`). Las secciones **consumen** primitivas; no inventan estilos propios.
 - **Gestor de paquetes:** **Bun** (`bun@1.1.21` declarado; el entorno tiene 1.3.2). npm funciona pero Bun es el canónico.
 - **Despliegue:** **GitHub Pages** con `base` = `/DuverPersonal/` (vía `VITE_BASE_PATH`, ver `vite.config.js` y `bun run deploy`).
 - **Dependencias instaladas:** solo `react`, `react-dom`, `swiper`. **GSAP, Framer Motion y similares NO están instalados.**
-  - `swiper` sigue declarado en `package.json` pero **ya no se usa**: no hay importadores en `src/` y su CSS se retiró de `src/index.css`. Se conserva por decisión explícita del usuario. **No lo "revivas"** ni reintroduzcas `swiper/css` sin aprobación.
+  - `swiper` sigue declarado en `package.json` pero **ya no se usa**: no hay importadores en `src/` y su CSS se retiró de `src/styles/`. Se conserva por decisión explícita del usuario. **No lo "revivas"** ni reintroduzcas `swiper/css` sin aprobación.
 - **Fuentes:** **autoalojadas** en `public/fonts/` (woff2 variables, licencia OFL). **Cero CDNs de fuentes o de iconos:** los iconos son SVG en línea (`src/components/ui/Icon.jsx`). La página no hace **ninguna** petición externa de runtime.
 - **Contenido:** los hechos viven en `src/content/profile.js`; el manifiesto de fotos de archivo y sus créditos, en `src/content/archivo.js`; `PROJECTS` viene de `src/data/projects.json`, que es **generado** por `scripts/sync-projects.js` (no editar a mano).
 
@@ -26,7 +26,7 @@ Hechos verificados del repositorio (no supuestos):
 
 ## 2. Identidad visual (tokens reales)
 
-Fuente de verdad cromática y tipográfica: **`src/index.css`** (`:root` y `.dark`). `tailwind.config.js` **sólo expone esas variables como clases**; no guarda hex. Los tonos (fondo + tinta como **par inseparable**) viven en `src/components/ui/tones.js`. **No se inventan tokens, ni valores, ni fuentes.**
+Fuente de verdad cromática y tipográfica: **`src/styles/`** (`:root` y `.dark`). `tailwind.config.js` **sólo expone esas variables como clases**; no guarda hex. Los tonos (fondo + tinta como **par inseparable**) viven en `src/components/ui/tones.js`. **No se inventan tokens, ni valores, ni fuentes.**
 
 ### 2.1 Color — «paper-grey-brass»
 
@@ -62,7 +62,7 @@ Reglas de color:
 | `--t-head` | 30,0 → 44,0 px | cabeceras de sección |
 | `--t-monument` | 56,0 → 190,0 px | **reservado**: el nombre de la portada y el nombre completo de la Placa final (sin recorte) |
 
-- **Techo de caja, no sexto escalón.** A partir de `1024px`, la portada y la Placa final consumen `min(var(--t-monument), 10.2vw)` (clase `.monumento-portada`, `src/index.css`). Es el mismo token con un tope de caja: evita que el nombre desborde su columna y garantiza que la Placa **nunca sea mayor** que la portada. Por debajo de 1024 no se aplica (el token manda). Ese `10.2vw` **no es una excepción a la escala**: si aparece un sexto tamaño medido, es defecto.
+- **Techo de caja, no sexto escalón.** A partir de `1024px`, la portada y la Placa final consumen `min(var(--t-monument), 10.2vw)` (clase `.monumento-portada`, `src/styles/`). Es el mismo token con un tope de caja: evita que el nombre desborde su columna y garantiza que la Placa **nunca sea mayor** que la portada. Por debajo de 1024 no se aplica (el token manda). Ese `10.2vw` **no es una excepción a la escala**: si aparece un sexto tamaño medido, es defecto.
 - Los componentes **consumen las variables**: nadie escribe `font-size` ni un tamaño fuera de esta tabla.
 - Titulares: **≤2 líneas** a 1440 / 768 / 390. Medida de párrafo sana: 45–75 caracteres.
 
@@ -82,17 +82,17 @@ Reglas de color:
 - El fondo es **un campo de papel**: `.field-grain` (SVG `data:` con `feTurbulence`, `aria-hidden="true"`, fijo, sin red y sin movimiento). **No hay blobs, rejilla WebGL, canvas ni parallax.** `src/theme/backgroundTokens.js` quedó obsoleto y se retiró.
 - El **cambio de campo por sección** se declara con los cuatro tonos (`ground` / `surface` / `field` / `accent`) de `src/components/ui/tones.js`, y cada tono sobrescribe `--focus`.
 - **Dark mode por clase:** `darkMode: 'class'` en Tailwind; `src/hooks/useTheme.js` pone/quita la clase `dark` en `<html>`. El `ThemeToggle` **se conserva**. El oscuro no es "negro con neón": es el mismo catálogo en una sala de lectura de noche.
-- El **índice fijo** (`SectionNav`) se retira con `visibility: hidden` cuando cruza una banda de latón (la de «Escríbeme»): la tinta sobre latón está a **1,4–3,2:1** y no se lee. Se oculta con `invisible`, **nunca con `display:none`** —eso colapsa su geometría y produce parpadeo (64 alternancias medidas).
+- El **índice fijo** (`IndiceLateral`, `BarraCompacta`) se retira con `visibility: hidden` cuando cruza una banda de latón (la de «Escríbeme»): la tinta sobre latón está a **1,4–3,2:1** y no se lee. Se oculta con `invisible`, **nunca con `display:none`** —eso colapsa su geometría y produce parpadeo (64 alternancias medidas).
 
 ---
 
 ## 3. Reglas innegociables
 
 1. **`prefers-reduced-motion` es obligatorio.**
-   - Hay un guard global en `src/index.css` (`@media (prefers-reduced-motion: reduce)`) que corta duraciones y apaga animaciones; su lista de clases debe cubrir **las animaciones que existen** (nombrar clases inexistentes y olvidar una real es un bug ya cometido una vez).
-   - El hook `src/hooks/useReducedMotion.js` lo consulta **la portada** (`src/components/Inicio.jsx`), que es el único movimiento que no se puede resolver sólo con CSS (el crossfade de fotos). Todo lo demás —`Reveal`, feedback de controles, hover— lo corta el **guard global de CSS**. Un movimiento nuevo que necesite JS **debe** consultar el hook.
+   - Hay un guard global en `src/styles/` (`@media (prefers-reduced-motion: reduce)`) que corta duraciones y apaga animaciones; su lista de clases debe cubrir **las animaciones que existen** (nombrar clases inexistentes y olvidar una real es un bug ya cometido una vez).
+   - El hook `src/hooks/useReducedMotion.js` lo consulta **la portada** (`src/sections/Inicio.jsx`), que es el único movimiento que no se puede resolver sólo con CSS (el crossfade de fotos). Todo lo demás —`Reveal`, feedback de controles, hover— lo corta el **guard global de CSS**. Un movimiento nuevo que necesite JS **debe** consultar el hook.
    - Estado verificado del sitio: con la preferencia activa, **0 elementos animados, 4 imágenes montadas y 0 contenido oculto**. Que siga siendo así es parte de "terminado".
-2. **No se inventan tokens, fuentes ni paletas.** Todo valor cromático y tipográfico sale de `src/index.css` (§2) y de `tailwind.config.js`. Si falta un valor, se pide aprobación; no se improvisa.
+2. **No se inventan tokens, fuentes ni paletas.** Todo valor cromático y tipográfico sale de `src/styles/` (§2) y de `tailwind.config.js`. Si falta un valor, se pide aprobación; no se improvisa.
 3. **No se agregan dependencias sin aprobación explícita del usuario.** En particular **GSAP**, Framer Motion, librerías de iconos, CDNs de fuentes, servicios externos de captura de imágenes (tipo mShots) o cualquier cosa que añada una petición de runtime. Si una skill las asume, se **adaptan** a CSS/Tailwind + hooks propios.
 4. **La identidad no se destruye por un linter, y el linter tampoco se complace.**
    - Con la identidad vigente, `gradient`, `shadow`, `glass`, `hairline`, `micro-label`, `palette-purple` y `numbering` deben dar **0**: si aparecen, son **defectos reales**, no decisiones de la casa.

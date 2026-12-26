@@ -1,16 +1,6 @@
-import { Icon } from './ui/Icon.jsx';
+/** Botón flotante de tema claro/oscuro. */
+import { Icon } from '../ui/Icon.jsx';
 
-/**
- * ThemeToggle — el conmutador de tema. Flota de verdad (abajo a la derecha), así
- * que se separa con un bloque RELLENO (`--surface`), no con una sombra ni un
- * filete; esquinas cuadradas, como el resto de la casa. 44 × 44 px.
- *
- * Conserva el contrato de `useTheme`: recibe `isDark` y `onToggle`.
- *
- * @param {object} props
- * @param {boolean} props.isDark
- * @param {() => void} props.onToggle
- */
 const ThemeToggle = ({ isDark, onToggle }) => (
   <button
     type="button"

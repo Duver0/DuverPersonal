@@ -19,6 +19,8 @@ No test runner, linter, or typechecker configured. Plain JS + JSX.
 
 Single-page React 18 + Vite + Tailwind portfolio. No router, no state library — one page composed top-to-bottom in `src/App.jsx`.
 
+Layout: `src/sections/` (one per page section), `src/components/{layout,ui}/`, `src/content/` (copy and data), `src/hooks/`, `src/styles/` (colour and type tokens in `tokens.css`). See README.
+
 ### Data flow
 
 Static content lives in `src/content/profile.js` (hero, CTAs, skills, experience, about, footer). Components import named exports directly from it — no props drilling, no fetch at runtime.

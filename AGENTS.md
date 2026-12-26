@@ -26,7 +26,7 @@ No hay test runner, linter ni typechecker configurados. JavaScript/JSX plano.
 - Contenido factual en `src/content/profile.js`; fotos de archivo y sus créditos en `src/content/archivo.js`. Los componentes importan exports nombrados directamente.
 - `PROJECTS` viene de `src/data/projects.json`, que es **generado** por `scripts/sync-projects.js` — **no editar a mano**.
 - Tema: `src/hooks/useTheme.js` alterna la clase `dark` en `<html>`; Tailwind `darkMode: 'class'`.
-- Fondo: campo de papel (`.field-grain`, SVG en `data:`) definido en `src/index.css` (`:root`/`.dark`), que es la **única fuente de verdad cromática y tipográfica**. El acento (latón) es relleno de UI, nunca texto sobre papel.
+- Fondo: campo de papel (`.field-grain`, SVG en `data:`) definido en `src/styles/` (`:root`/`.dark`), que es la **única fuente de verdad cromática y tipográfica**. El acento (latón) es relleno de UI, nunca texto sobre papel.
 - Fuentes autoalojadas en `public/fonts/` (Bodoni Moda + Inter, OFL). **Cero CDNs** de fuentes o de iconos: los iconos son SVG en línea.
 - Assets: `src/assets/` (empaquetados por Vite, respetan `base`) y `public/` (servidos tal cual).
 - Deploy: `vite.config.js` toma `base` de `VITE_BASE_PATH`; GitHub Pages usa `/DuverPersonal/`.
@@ -34,7 +34,7 @@ No hay test runner, linter ni typechecker configurados. JavaScript/JSX plano.
 ## Convenciones
 
 - **No editar archivos generados** (`src/data/projects.json`) ni configuración de despliegue sin motivo.
-- Mantener la coherencia visual con la identidad old money / editorial (paleta `paper-grey-brass`, Bodoni Moda + Inter, campo de papel). Los tokens reales están en `src/index.css`.
+- Mantener la coherencia visual con la identidad old money / editorial (paleta `paper-grey-brass`, Bodoni Moda + Inter, campo de papel). Los tokens reales están en `src/styles/`.
 - `prefers-reduced-motion` es obligatorio en todo movimiento (ver reglas de diseño).
 
 ## Diseño

@@ -1,26 +1,6 @@
 import { cx } from './cx.js';
 import { Icon } from './Icon.jsx';
 
-/**
- * Action — la acción de la casa. Un solo componente para enlaces y botones:
- * con `href` renderiza `<a>`, sin él un `<button type="button">`.
- *
- * Variantes:
- *  solid  el botón macizo de latón (la única CTA de la página). Cuadrado, 44 px
- *         de alto y rótulo en `--t-nano`: es la forma de la casa.
- *  link   enlace de texto con el subrayado de 2 px que aparece de izquierda a
- *         derecha (§10).
- *  bare   control de texto sin subrayado (entradas del índice, controles).
- *
- * @param {object} props
- * @param {'solid'|'link'|'bare'} [props.variant='link']
- * @param {string} [props.href]
- * @param {string} [props.icon] nombre del `Icon` a poner.
- * @param {'start'|'end'} [props.iconPosition='end']
- * @param {boolean} [props.external] añade destino y `rel` de enlace externo.
- * @param {string} [props.className]
- * @param {React.ReactNode} props.children
- */
 export const Action = ({
   variant = 'link',
   href,

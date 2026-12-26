@@ -1,29 +1,10 @@
 import { cx } from './cx.js';
 
-/**
- * Icon — los únicos trazos de la casa. SVG en línea, `currentColor`, sin fuente
- * de iconos ni petición de red. Por defecto es decorativo (`aria-hidden`); si
- * recibe `title` pasa a ser una imagen con nombre.
- *
- * Sólo están los símbolos que la página usa hoy. Para añadir uno: una entrada
- * más en `ICONS` con los `d` de un solo trazo de 16×16 y grosor 1,5. Nada de
- * rellenos salvo la marca que ya es un relleno (GitHub).
- *
- * @param {object} props
- * @param {'arrowLeft'|'arrowRight'|'arrowUpRight'|'chevronDown'|'plus'|'mail'|'download'|'sun'|'moon'|'github'} props.name
- * @param {number} [props.size=16] lado de la caja, en px.
- * @param {string} [props.title] nombre accesible; sin él el icono es decorativo.
- * @param {string} [props.className]
- */
-
 const ICONS = {
-  /* La flecha de secuencia del Archivo: «Tirada anterior» (fase 2B-2). Frente a
-     `arrowUpRight`, que es la salida de un enlace, ésta ordena un recorrido. */
   arrowLeft: { d: ['M13 8H3', 'm6.5 4.5-3.5 3.5 3.5 3.5'] },
   arrowRight: { d: ['M3 8h10', 'm9.5 4.5 3.5 3.5-3.5 3.5'] },
   arrowUpRight: { d: ['M5 11 11 5', 'M6 5h5v5'] },
   chevronDown: { d: ['m4.5 6.5 3.5 3.5 3.5-3.5'] },
-  /* El signo de la barra de Trayectoria: gira 45° al abrir (§8.4). */
   plus: { d: ['M8 3.5v9', 'M3.5 8h9'] },
   mail: { d: ['M2.5 4.5h11v7h-11z', 'm2.5 5.2 5.5 4 5.5-4'] },
   download: { d: ['M8 2.5v8', 'm4.8 7.3 3.2 3.2 3.2-3.2', 'M2.8 13.2h10.4'] },

@@ -1,14 +1,9 @@
+/** Todos los textos y datos personales de la web. Edita aquí el contenido. */
 import profilePhoto from '../assets/img/ProfilePhoto.webp';
 import projectsData from '../data/projects.json';
 
 export const EXPERIENCE_START_YEAR = 2019;
 
-/*
-  El CV vive en `public/` y no en `src/assets/`: así se puede enlazar también
-  desde el `<noscript>` de `index.html`, que se compone antes de que exista el
-  bundle. La ruta se construye con `import.meta.env.BASE_URL` para que respete el
-  `base` del despliegue (`./` en local, `/DuverPersonal/` en GitHub Pages).
-*/
 export const CV_PDF = `${import.meta.env.BASE_URL}DuverBetancurCV.pdf`;
 
 export const HERO_PROFILE = {
@@ -23,39 +18,32 @@ export const HERO_PROFILE = {
   photo: profilePhoto,
 };
 
-export const CTA_LINKS = [
-  {
-    label: 'Agenda una llamada',
-    href: 'mailto:duverbetancurbedoya@outlook.com?subject=Agendemos%20una%20llamada',
-    primary: true,
-    icon: 'fa-phone',
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/duver-betancur-bedoya-385748201/',
-    icon: 'fa-linkedin',
-    brands: true,
-  },
-  {
-    label: 'Descargar CV',
-    href: CV_PDF,
-    icon: 'fa-file-arrow-down',
-  },
-];
+export const CONTACTO = {
+  email: 'duverbetancurbedoya@outlook.com',
+  mailto: 'mailto:duverbetancurbedoya@outlook.com?subject=Agendemos%20una%20llamada',
+  linkedin: 'https://www.linkedin.com/in/duver-betancur-bedoya-385748201/',
+  github: 'https://github.com/Duver0',
+  cv: CV_PDF,
+  lugar: 'Medellín, Colombia',
+};
 
-/**
- * Disciplinas (§8.3) — una sola pieza de copy, no una lista.
- *
- * `estructura` dice qué hace (frontend, backend y automatización) y enumera las
- * doce herramientas por dónde se usan, no por orden de llegada: la frase y la
- * enumeración son el mismo texto. Vive aquí, en el contenido, y no en el
- * componente: las herramientas no se pueden derivar de ningún otro campo y el
- * copy factual tiene un solo sitio. La sección sólo decide la tipografía y la
- * medida con la que se pinta.
- */
+export const CTA_PRINCIPAL = { label: 'Agenda una llamada', href: CONTACTO.mailto };
+
 export const DISCIPLINAS = {
   estructura:
     'Frontend, backend y automatización: interfaces que aguantan uso real, APIs que otros equipos consumen y procesos que dejan de hacerse a mano. React, Redux, Vite y TailwindCSS en la interfaz; Laravel, PHP y MySQL en el servidor; Python, Selenium y ETL para lo repetitivo; OWASP y Docker antes de producción.',
+};
+
+export const SOBRE_MI = {
+  titulo: 'Diseño soluciones con foco en negocio',
+  parrafo:
+    'Colaboro de cerca con producto y áreas operativas para automatizar procesos manuales, crear dashboards accionables y desplegar aplicaciones robustas. Me mantengo cerca del usuario final y documento cada entrega para acelerar la adopción.',
+};
+
+export const CIERRE = {
+  titulo: 'Hablemos de tu backlog',
+  texto:
+    'Puedo sumarme como freelancer o refuerzo temporal para reducir tu backlog y dejar procesos automatizados.',
 };
 
 export const ABOUT_TAGS = ['Discovery técnico', 'Arquitectura ligera', 'DevSecOps', 'Mentoría de equipos'];
@@ -110,8 +98,6 @@ export const EXPERIENCE = [
   },
 ];
 
-/* Los repos de prueba (Test-0, Test-01…) no son portafolio. El JSON es generado,
-   así que se filtran aquí. */
 export const PROJECTS = projectsData.filter((p) => !/^test[\s-]*\d*$/i.test(p.title));
 
 const YEARS = Math.max(1, Math.floor((Date.now() - Date.UTC(EXPERIENCE_START_YEAR, 4, 1)) / 31557600000));

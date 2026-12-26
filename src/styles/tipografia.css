@@ -1,0 +1,44 @@
+/* Los cinco tamaños de texto (.t-*), usados por ui/Type.jsx. */
+
+@layer components {
+  .t-monument {
+    font-family: theme('fontFamily.display');
+    font-size: var(--t-monument);
+    line-height: 0.86;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    font-variation-settings: 'opsz' 96, 'wght' 400;
+  }
+
+  .t-head {
+    font-family: theme('fontFamily.display');
+    font-size: var(--t-head);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 40, 'wght' 400;
+    max-width: 30ch;
+  }
+
+  .t-lead {
+    font-family: theme('fontFamily.display');
+    font-size: var(--t-lead);
+    line-height: 1.25;
+    font-variation-settings: 'opsz' 20, 'wght' 400;
+    max-width: 62ch;
+  }
+
+  .t-body {
+    font-family: theme('fontFamily.body');
+    font-size: var(--t-body);
+    line-height: 1.55;
+    max-width: 62ch;
+  }
+
+  .t-nano {
+    font-family: theme('fontFamily.body');
+    font-size: var(--t-nano);
+    line-height: 1.45;
+    letter-spacing: 0.005em;
+    max-width: 48ch;
+  }
+}

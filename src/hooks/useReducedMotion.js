@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 
 const QUERY = '(prefers-reduced-motion: reduce)';
 
-/** Devuelve `true` cuando el usuario pidió reducir el movimiento.
- *  Todos los hooks de animación lo consultan para apagarse. */
 export const useReducedMotion = () => {
   const [reduced, setReduced] = useState(
     () => typeof window !== 'undefined' && window.matchMedia(QUERY).matches,

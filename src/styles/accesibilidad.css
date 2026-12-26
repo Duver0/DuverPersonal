@@ -1,0 +1,31 @@
+/* Foco visible y movimiento reducido. */
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+[data-tone='field'] {
+  --focus: var(--field-ink);
+}
+
+[data-tone='accent'] {
+  --focus: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  :root {
+    --dur-press: 0ms;
+    --dur-hover: 0ms;
+    --dur-enter: 0ms;
+    --dur-fade: 0ms;
+    --stagger: 0ms;
+    --rise: 0px;
+  }
+}

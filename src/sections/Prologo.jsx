@@ -1,15 +1,8 @@
+/** Presentación y foto panorámica. */
 import { EXPERIENCE_START_YEAR, HERO_PROFILE } from '../content/profile.js';
 import { PROLOGO_FOTO } from '../content/archivo.js';
-import { Body, Lead, Nano, Reveal, Section, Shell } from './ui/index.js';
+import { Body, Lead, Nano, Reveal, Section, Shell } from '../components/ui/index.js';
 
-/**
- * Prólogo (§8.1) — el único descanso deliberado de la página.
- *
- * Tercio superior en una columna: el statement real de `profile.js`, largo y sin
- * recorte, en `--t-lead` y 62 ch. 28 px debajo, el `intro` en `--t-body`; otros
- * 28 px y dos rótulos `Nano`. 40 px más abajo, la postal coloreada a mano a
- * sangre, 21:9. Debajo, la leyenda y el sello de crédito.
- */
 const Prologo = () => (
   <Section
     id="prologo"

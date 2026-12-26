@@ -33,9 +33,27 @@ El repositorio incluye el workflow `.github/workflows/deploy.yml`. Cada push a `
 2. Ejecuta `bun run deploy`; el script compila el sitio y sube el contenido de `dist` a `gh-pages`.
 3. Vuelve a “GitHub Actions” cuando quieras retomar el pipeline automatizado.
 
-## Estructura
+## Dónde está cada cosa
 
-- `src/` contiene la app en React completamente componentizada.
-- `src/assets/` contiene imágenes y documentos estáticos que Vite empaca respetando el `base` configurado.
-- `public/` queda disponible para cualquier archivo estático adicional que no necesite pasar por el pipeline.
-- `bunfig.toml`, `tailwind.config.js`, `vite.config.js` contienen la configuración del tooling.
+```
+src/
+  App.jsx          Orden de las secciones de la página
+  content/         Textos y datos (empieza por profile.js)
+  sections/        Una sección de la web por archivo (Archivo/ = proyectos)
+  components/
+    layout/        Menú, barra superior, índice lateral, botón de tema
+    ui/            Piezas reutilizables (botones, textos, iconos)
+  hooks/           Lógica compartida (tema, filtro, scroll)
+  styles/          CSS por tema; tokens.css = colores y tamaños
+  data/            projects.json (generado, no editar)
+  assets/          Imágenes
+public/            CV, favicon y fuentes
+scripts/           Sincronización de proyectos desde GitHub
+```
+
+| Quiero cambiar… | Archivo |
+| --- | --- |
+| Experiencia, resumen, contacto | `src/content/profile.js` |
+| Colores o tamaños | `src/styles/tokens.css` |
+| El menú | `src/content/secciones.js` |
+| El CV | `public/DuverBetancurCV.pdf` |

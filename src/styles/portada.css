@@ -1,0 +1,74 @@
+/* Crossfade de fotos y nombre de la portada. */
+
+@layer components {
+  .foto-turno {
+    opacity: 0;
+    animation: foto-turno 21s var(--ease-inout) infinite;
+  }
+
+  .is-pausado .foto-turno,
+  .foto-turno.is-pausado {
+    animation-play-state: paused;
+  }
+}
+
+@layer components {
+  @media (min-width: 1024px) {
+    .monumento-portada {
+      font-size: min(var(--t-monument), 10.2vw);
+    }
+  }
+}
+
+@keyframes foto-turno {
+  0% {
+    opacity: 0;
+  }
+
+  7.6% {
+    opacity: 1;
+  }
+
+  33.3% {
+    opacity: 1;
+  }
+
+  40.9% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  @supports (animation-timeline: scroll()) {
+    .monumento-asienta {
+      animation: monumento-asienta linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 60vh;
+    }
+  }
+}
+
+@keyframes monumento-asienta {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(0.945);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto-turno {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .monumento-asienta {
+    animation: none !important;
+  }
+}
