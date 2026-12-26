@@ -1,4 +1,5 @@
-/* Los cinco tamaños de texto (.t-*), usados por ui/Type.jsx. */
+/* Los cinco tamaños de texto (.t-*), usados por ui/Type.jsx.
+   `opsz` bajo en Bodoni = trazos finos más gruesos y legibles sobre papel. */
 
 @layer components {
   .t-monument {
@@ -7,7 +8,7 @@
     line-height: 0.86;
     letter-spacing: -0.005em;
     text-transform: uppercase;
-    font-variation-settings: 'opsz' 96, 'wght' 400;
+    font-variation-settings: 'opsz' 18, 'wght' 500;
   }
 
   .t-head {
@@ -15,7 +16,7 @@
     font-size: var(--t-head);
     line-height: 1.06;
     letter-spacing: -0.01em;
-    font-variation-settings: 'opsz' 40, 'wght' 400;
+    font-variation-settings: 'opsz' 11, 'wght' 500;
     max-width: 30ch;
   }
 
@@ -23,7 +24,7 @@
     font-family: theme('fontFamily.display');
     font-size: var(--t-lead);
     line-height: 1.25;
-    font-variation-settings: 'opsz' 20, 'wght' 400;
+    font-variation-settings: 'opsz' 9, 'wght' 500;
     max-width: 62ch;
   }
 

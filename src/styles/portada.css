@@ -15,7 +15,7 @@
 @layer components {
   @media (min-width: 1024px) {
     .monumento-portada {
-      font-size: min(var(--t-monument), 10.2vw);
+      font-size: min(var(--t-monument), 10vw);
     }
   }
 }

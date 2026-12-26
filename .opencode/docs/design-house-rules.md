@@ -62,7 +62,7 @@ Reglas de color:
 | `--t-head` | 30,0 → 44,0 px | cabeceras de sección |
 | `--t-monument` | 56,0 → 190,0 px | **reservado**: el nombre de la portada y el nombre completo de la Placa final (sin recorte) |
 
-- **Techo de caja, no sexto escalón.** A partir de `1024px`, la portada y la Placa final consumen `min(var(--t-monument), 10.2vw)` (clase `.monumento-portada`, `src/styles/`). Es el mismo token con un tope de caja: evita que el nombre desborde su columna y garantiza que la Placa **nunca sea mayor** que la portada. Por debajo de 1024 no se aplica (el token manda). Ese `10.2vw` **no es una excepción a la escala**: si aparece un sexto tamaño medido, es defecto.
+- **Techo de caja, no sexto escalón.** A partir de `1024px`, la portada y la Placa final consumen `min(var(--t-monument), 10vw)` (clase `.monumento-portada`, `src/styles/`). Es el mismo token con un tope de caja: evita que el nombre desborde su columna y garantiza que la Placa **nunca sea mayor** que la portada. Por debajo de 1024 no se aplica (el token manda). Ese `10vw` **no es una excepción a la escala**: si aparece un sexto tamaño medido, es defecto.
 - Los componentes **consumen las variables**: nadie escribe `font-size` ni un tamaño fuera de esta tabla.
 - Titulares: **≤2 líneas** a 1440 / 768 / 390. Medida de párrafo sana: 45–75 caracteres.
 
@@ -189,7 +189,7 @@ Reglas de `scripts/lib/rules.mjs` que pueden quedar en WARN —y, en **un solo c
 Un cambio de diseño está terminado cuando:
 
 - [ ] Usa **sólo** los tokens de §2 y no agrega fuentes, paletas, dependencias ni peticiones externas.
-- [ ] Respeta la escala: **5 tamaños** y ninguno más (el techo `min(var(--t-monument), 10.2vw)` de ≥1024 no cuenta como sexto); `--t-monument` reservado a portada y Placa final, con el nombre de la Placa **completo** y nunca mayor que el de la portada; titulares **≤2 líneas** a 1440 / 768 / 390.
+- [ ] Respeta la escala: **5 tamaños** y ninguno más (el techo `min(var(--t-monument), 10vw)` de ≥1024 no cuenta como sexto); `--t-monument` reservado a portada y Placa final, con el nombre de la Placa **completo** y nunca mayor que el de la portada; titulares **≤2 líneas** a 1440 / 768 / 390.
 - [ ] `prefers-reduced-motion` verificado **en navegador real** (0 animaciones, 0 contenido oculto, la portada no aterriza en la última foto).
 - [ ] Contraste medido **≥4.5:1** en claro y oscuro; tap targets ≥24 px (objetivo 44); **foco visible en todos los controles**.
 - [ ] Conserva la funcionalidad: tema y `ThemeToggle`, filtro del Archivo, anclajes del índice, responsive, y resuelve bajo el `base` de GitHub Pages.
