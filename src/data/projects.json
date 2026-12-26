@@ -17,23 +17,6 @@
     "pushed_at": "2026-04-24T16:58:32Z"
   },
   {
-    "title": "Fit App",
-    "description": "Plataforma de ranking de gimnasio. Usuarios crean grupos, registran su progreso en ejercicios y compiten en rankings con sistema de disputas por mayoría simple.",
-    "stack": [
-      "TypeScript",
-      "JavaScript",
-      "Shell",
-      "HTML"
-    ],
-    "link": "https://duver0.github.io/fit-app/",
-    "repo": "https://github.com/Duver0/fit-app",
-    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fduver0.github.io%2Ffit-app%2F?w=1200",
-    "kind": "pages",
-    "metric": "GitHub Pages",
-    "featured": false,
-    "pushed_at": "2026-12-26T20:17:36Z"
-  },
-  {
     "title": "DuverPersonal",
     "description": "Portafolio personal construido con React, Vite y Tailwind. Preparado para trabajar con Bun como package manager y desplegarse en GitHub Pages.",
     "stack": [
@@ -48,7 +31,41 @@
     "kind": "pages",
     "metric": "GitHub Pages",
     "featured": false,
-    "pushed_at": "2026-12-26T20:17:05Z"
+    "pushed_at": "2026-12-26T20:31:59Z"
+  },
+  {
+    "title": "Remote Mouse",
+    "description": "Controla tu PC con Windows desde el celular: touchpad, teclado y volumen por Wi-Fi, con QR y app web instalable (PWA).",
+    "stack": [
+      "Python",
+      "HTML",
+      "Batchfile",
+      "JavaScript"
+    ],
+    "link": "https://duver0.github.io/remote-mouse/",
+    "repo": "https://github.com/Duver0/remote-mouse",
+    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fduver0.github.io%2Fremote-mouse%2F?w=1200",
+    "kind": "pages",
+    "metric": "GitHub Pages",
+    "featured": false,
+    "pushed_at": "2026-12-26T20:31:15Z"
+  },
+  {
+    "title": "Fit App",
+    "description": "Plataforma de ranking de gimnasio. Usuarios crean grupos, registran su progreso en ejercicios y compiten en rankings con sistema de disputas por mayoría simple.",
+    "stack": [
+      "TypeScript",
+      "JavaScript",
+      "Shell",
+      "HTML"
+    ],
+    "link": "https://duver0.github.io/fit-app/",
+    "repo": "https://github.com/Duver0/fit-app",
+    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fduver0.github.io%2Ffit-app%2F?w=1200",
+    "kind": "pages",
+    "metric": "GitHub Pages",
+    "featured": false,
+    "pushed_at": "2026-12-26T20:26:54Z"
   },
   {
     "title": "Auto Nomina",
@@ -66,23 +83,6 @@
     "metric": "GitHub Pages",
     "featured": false,
     "pushed_at": "2026-12-26T19:11:23Z"
-  },
-  {
-    "title": "Remote Mouse",
-    "description": "",
-    "stack": [
-      "Python",
-      "HTML",
-      "Batchfile",
-      "JavaScript"
-    ],
-    "link": "https://duver0.github.io/remote-mouse/",
-    "repo": "https://github.com/Duver0/remote-mouse",
-    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fduver0.github.io%2Fremote-mouse%2F?w=1200",
-    "kind": "pages",
-    "metric": "GitHub Pages",
-    "featured": false,
-    "pushed_at": "2026-12-26T17:14:41Z"
   },
   {
     "title": "English Reminder",
