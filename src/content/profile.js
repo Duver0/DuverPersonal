@@ -62,7 +62,7 @@ export const EXPERIENCE = [
     company: '621 Corporación',
     period: 'Jul 2024 — Feb 2026',
     description:
-      'Aplicaciones web con React + Redux y APIs RESTful en Laravel/PHP sobre MySQL. Módulos entregados en plazos de 4 semanas y una negociación detenida un mes, resuelta en una reunión presencial que propuse.',
+      'Aplicaciones web con React + Redux y APIs RESTful en Laravel/PHP sobre MySQL. Tomé una épica parada 6 meses y entregué en 4 semanas la primera versión funcional del módulo de inventario. Una negociación detenida un mes se resolvió en una reunión presencial que propuse.',
     stack: ['React', 'Redux', 'Laravel', 'MySQL'],
   },
   {
