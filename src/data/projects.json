@@ -17,29 +17,11 @@
     "pushed_at": "2026-04-24T16:58:32Z"
   },
   {
-    "title": "DuverPersonal",
-    "description": "Portafolio personal construido con React, Vite y Tailwind. Preparado para trabajar con Bun como package manager y desplegarse en GitHub Pages.",
-    "stack": [
-      "JavaScript",
-      "CSS",
-      "Shell",
-      "Batchfile"
-    ],
-    "link": "https://duver0.github.io/DuverPersonal/",
-    "repo": "https://github.com/Duver0/DuverPersonal",
-    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fduver0.github.io%2FDuverPersonal%2F?w=1200",
-    "kind": "pages",
-    "metric": "GitHub Pages",
-    "featured": false,
-    "pushed_at": "2026-12-26T20:31:59Z"
-  },
-  {
     "title": "Remote Mouse",
     "description": "Controla tu PC con Windows desde el celular: touchpad, teclado y volumen por Wi-Fi, con QR y app web instalable (PWA).",
     "stack": [
       "Python",
       "HTML",
-      "Batchfile",
       "JavaScript"
     ],
     "link": "https://duver0.github.io/remote-mouse/",
@@ -48,7 +30,7 @@
     "kind": "pages",
     "metric": "GitHub Pages",
     "featured": false,
-    "pushed_at": "2026-12-26T20:31:15Z"
+    "pushed_at": "2026-12-27T21:14:03Z"
   },
   {
     "title": "Fit App",
@@ -56,7 +38,7 @@
     "stack": [
       "TypeScript",
       "JavaScript",
-      "Shell",
+      "PLpgSQL",
       "HTML"
     ],
     "link": "https://duver0.github.io/fit-app/",
@@ -65,7 +47,41 @@
     "kind": "pages",
     "metric": "GitHub Pages",
     "featured": false,
-    "pushed_at": "2026-12-26T20:26:54Z"
+    "pushed_at": "2026-12-27T18:48:29Z"
+  },
+  {
+    "title": "English Reminder",
+    "description": "Progressive Web App para aprender vocabulario en inglés mediante práctica diaria con repetición espaciada.",
+    "stack": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "TypeScript"
+    ],
+    "link": "https://duver0.github.io/English-reminder/",
+    "repo": "https://github.com/Duver0/English-reminder",
+    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fduver0.github.io%2FEnglish-reminder%2F?w=1200",
+    "kind": "pages",
+    "metric": "GitHub Pages",
+    "featured": false,
+    "pushed_at": "2026-12-27T06:40:53Z"
+  },
+  {
+    "title": "DuverPersonal",
+    "description": "Portafolio personal construido con React, Vite y Tailwind. Preparado para trabajar con Bun como package manager y desplegarse en GitHub Pages.",
+    "stack": [
+      "JavaScript",
+      "Shell",
+      "Batchfile",
+      "CSS"
+    ],
+    "link": "https://duver0.github.io/DuverPersonal/",
+    "repo": "https://github.com/Duver0/DuverPersonal",
+    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fduver0.github.io%2FDuverPersonal%2F?w=1200",
+    "kind": "pages",
+    "metric": "GitHub Pages",
+    "featured": false,
+    "pushed_at": "2026-12-26T20:39:00Z"
   },
   {
     "title": "Auto Nomina",
@@ -83,22 +99,6 @@
     "metric": "GitHub Pages",
     "featured": false,
     "pushed_at": "2026-12-26T19:11:23Z"
-  },
-  {
-    "title": "English Reminder",
-    "description": "Progressive Web App para aprender vocabulario en inglés mediante práctica diaria con repetición espaciada.",
-    "stack": [
-      "JavaScript",
-      "CSS",
-      "HTML"
-    ],
-    "link": "https://duver0.github.io/English-reminder/",
-    "repo": "https://github.com/Duver0/English-reminder",
-    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fduver0.github.io%2FEnglish-reminder%2F?w=1200",
-    "kind": "pages",
-    "metric": "GitHub Pages",
-    "featured": false,
-    "pushed_at": "2026-08-25T20:10:12Z"
   },
   {
     "title": "Ticketera",
