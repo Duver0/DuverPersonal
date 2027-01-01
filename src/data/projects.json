@@ -17,21 +17,6 @@
     "pushed_at": "2026-04-24T16:58:32Z"
   },
   {
-    "title": "Sala De Juegos",
-    "description": "Dinámica para elegir a qué jugar entre amigos. Todos escriben a la vez desde su celular.",
-    "stack": [
-      "HTML",
-      "JavaScript"
-    ],
-    "link": "https://sala-de-juegos-alpha.vercel.app",
-    "repo": "https://github.com/Duver0/sala-de-juegos",
-    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fsala-de-juegos-alpha.vercel.app?w=1200",
-    "kind": "pages",
-    "metric": "GitHub Pages",
-    "featured": false,
-    "pushed_at": "2026-12-30T22:23:21Z"
-  },
-  {
     "title": "DuverPersonal",
     "description": "Portafolio personal construido con React, Vite y Tailwind. Preparado para trabajar con Bun como package manager y desplegarse en GitHub Pages.",
     "stack": [
@@ -46,7 +31,22 @@
     "kind": "pages",
     "metric": "GitHub Pages",
     "featured": false,
-    "pushed_at": "2026-12-30T13:46:13Z"
+    "pushed_at": "2026-12-31T13:58:43Z"
+  },
+  {
+    "title": "Sala De Juegos",
+    "description": "Dinámica para elegir a qué jugar entre amigos. Todos escriben a la vez desde su celular.",
+    "stack": [
+      "HTML",
+      "JavaScript"
+    ],
+    "link": "https://sala-de-juegos-alpha.vercel.app",
+    "repo": "https://github.com/Duver0/sala-de-juegos",
+    "image": "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fsala-de-juegos-alpha.vercel.app?w=1200",
+    "kind": "pages",
+    "metric": "GitHub Pages",
+    "featured": false,
+    "pushed_at": "2026-12-30T22:23:21Z"
   },
   {
     "title": "Remote Mouse",
